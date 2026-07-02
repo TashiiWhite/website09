@@ -12,9 +12,12 @@ brake change, detailing, car wash.
 
 ## Repo state
 - Local git repo initialized in this folder (`signature-auto/`), not inside a
-  larger parent repo. Single commit so far: `1f6ee10` "Add Signature Auto mobile
-  mechanic landing page".
-- **No remote configured yet.** Nothing has been pushed anywhere.
+  larger parent repo. Two commits: `1f6ee10` "Add Signature Auto mobile
+  mechanic landing page" and `cf8022f` "Add session handoff notes for
+  cross-machine continuation".
+- **Remote is live:** `origin` = `https://github.com/TashiiWhite/website09.git`,
+  pushed and tracked (`master` -> `origin/master`). Repo was empty on GitHub
+  before this push; no prior history was overwritten.
 - Working tree is clean as of this handoff.
 
 ## Files
@@ -40,24 +43,23 @@ brake change, detailing, car wash.
   contact info before going live.
 
 ## Outstanding / not yet done
-1. **No local preview was completed in-browser.** The user interrupted the
-   PowerShell static-server setup (`.claude/serve.ps1` + `.claude/launch.json`
-   under `Downloads/`, not inside this repo) before it ran. If picking this
-   back up, either recreate that server or use any static file server /
-   the Preview tool to sanity-check the page renders correctly (fonts,
-   images, mobile breakpoint, dark mode) before calling it done.
-2. **No remote/push yet.** User wants this pushed to a git remote. Need a
-   remote URL (GitHub/GitLab etc.) — `gh` CLI is not installed on the
-   original machine, so the repo has to be created manually or `gh` needs
-   to be installed and authenticated.
-3. Git identity was auto-derived as `Tashii White <tashii.white@iguzzini.com>`
-   from the machine hostname on the original PC — confirm/fix this on
-   whichever machine ends up owning the canonical history, or amend
-   before the first push.
-4. No favicon, no OG/meta image, no analytics — none were requested, flagging
+1. **No local preview was completed in-browser yet.** Nobody has opened
+   `index.html` through a dev server or the Preview tool in this session
+   chain to sanity-check fonts, images, mobile breakpoint, and dark mode
+   render correctly. Do this before calling the site done.
+2. Git identity was auto-derived as `Tashii White <tashii.white@iguzzini.com>`
+   from the machine hostname on the original PC (the commits already carry
+   this). Confirm/fix if a different identity should own the canonical
+   history, or amend before further commits.
+3. No favicon, no OG/meta image, no analytics — none were requested, flagging
    in case follow-up work wants them.
+4. `gh` CLI is not installed on this machine; the `website09` GitHub repo
+   was pushed to via plain `git push` against an HTTPS remote (repo already
+   existed on GitHub, empty, before the push).
 
 ## Next likely steps
-- Push to a remote and open in a browser to visually verify.
+- Open https://github.com/TashiiWhite/website09 to confirm the push rendered
+  as expected, and open the page in a browser to visually verify.
 - Swap placeholder phone/email for real ones.
 - Optionally add a favicon and Open Graph tags for link previews.
+- Consider enabling GitHub Pages on `website09` if a live preview URL is wanted.
